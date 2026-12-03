@@ -11,7 +11,7 @@ export const exercisesApi = {
     if (search) params.append('search', search)
 
     const queryString = params.toString()
-    const endpoint = queryString ? `/api/exercises/?${queryString}` : '/api/exercises'
+    const endpoint = queryString ? `/api/exercises/search?${queryString}` : '/api/exercises'
 
     try {
       const data = await apiRequest(endpoint)
