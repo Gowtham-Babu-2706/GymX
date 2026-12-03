@@ -5,10 +5,10 @@ import { exercisesApi } from '@/api/exercises'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
-import { 
-  Search, 
-  Plus, 
-  X, 
+import {
+  Search,
+  Plus,
+  X,
   Check,
   Server
 } from 'lucide-react'
@@ -18,7 +18,6 @@ export function ExerciseLibrary() {
   const { activeWorkout, startNewWorkout, updateActiveWorkout } = useApp()
 
   const [exercises, setExercises] = useState([])
-  const [catalogSource, setCatalogSource] = useState('catalog')
   const [isLoading, setIsLoading] = useState(false)
   const [search, setSearch] = useState('')
   const [muscleGroup, setMuscleGroup] = useState('ALL')
@@ -135,13 +134,6 @@ export function ExerciseLibrary() {
           </p>
         </div>
 
-        {/* Catalog Source Indicator */}
-        <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-[10px] py-1 text-zinc-400 gap-1.5">
-            <Server className="w-3 h-3 text-orange-400" />
-            <span>API: {catalogSource === 'backend' ? 'PostgreSQL Active' : 'Verified Catalog'}</span>
-          </Badge>
-        </div>
       </div>
 
       {/* Filter and Search Bar */}
@@ -276,13 +268,12 @@ export function ExerciseLibrary() {
                   {/* Difficulty */}
                   <td className="py-3 px-3 hidden md:table-cell">
                     <span
-                      className={`text-[10px] uppercase font-mono ${
-                        exercise.difficulty === 'ADVANCED'
-                          ? 'text-red-400'
-                          : exercise.difficulty === 'INTERMEDIATE'
-                            ? 'text-amber-400'
-                            : 'text-emerald-400'
-                      }`}
+                      className={`text-[10px] uppercase font-mono ${exercise.difficulty === 'ADVANCED'
+                        ? 'text-red-400'
+                        : exercise.difficulty === 'INTERMEDIATE'
+                          ? 'text-amber-400'
+                          : 'text-emerald-400'
+                        }`}
                     >
                       {exercise.difficulty}
                     </span>
@@ -319,7 +310,7 @@ export function ExerciseLibrary() {
       {/* EXERCISE DETAIL DRAWER / MODAL                                            */}
       {/* ========================================================================= */}
       {selectedExercise && (
-        <div 
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"

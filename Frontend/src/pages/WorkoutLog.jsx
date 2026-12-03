@@ -26,9 +26,9 @@ export function WorkoutLog() {
     personalRecords
   } = useApp()
 
-  // Exercise picker modal state
+  // Exercise picker modal state (seeded immediately from hardcoded catalog)
   const [isPickerOpen, setIsPickerOpen] = useState(false)
-  const [exerciseCatalog, setExerciseCatalog] = useState([])
+  const [exerciseCatalog, setExerciseCatalog] = useState(() => exercisesApi.getLocalExercises().data)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedMuscle, setSelectedMuscle] = useState('ALL')
   const [selectedEquipment] = useState('ALL')
@@ -49,12 +49,13 @@ export function WorkoutLog() {
     }
   }, [activeWorkout, startNewWorkout])
 
-  // Load exercises from API
+  // Simultaneously query backend exercises to refresh catalog when available
   useEffect(() => {
+    let cancelled = false
     async function loadCatalog() {
       try {
         const result = await exercisesApi.getExercises()
-        if (result?.data && result.data.length > 0) {
+        if (!cancelled && result?.data && result.data.length > 0) {
           setExerciseCatalog(result.data)
         }
       } catch (err) {
@@ -62,6 +63,9 @@ export function WorkoutLog() {
       }
     }
     loadCatalog()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const currentWorkout = activeWorkout || {
@@ -595,7 +599,7 @@ export function WorkoutLog() {
 
               {/* Muscle Pills */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-                {['ALL', 'CHEST', 'BACK', 'SHOULDERS', 'QUADRICEPS', 'HAMSTRINGS', 'GLUTES', 'BICEPS', 'TRICEPS', 'ABS'].map((m) => (
+                {['ALL', 'CHEST', 'BACK', 'SHOULDERS', 'QUADRICEPS', 'HAMSTRINGS', 'GLUTES', 'BICEPS', 'TRICEPS', 'FOREARMS', 'CALVES', 'ABS'].map((m) => (
                   <button
                     key={m}
                     type="button"
